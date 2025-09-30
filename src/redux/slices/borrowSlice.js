@@ -2,25 +2,22 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 import { addTransaction, deleteTransaction } from './transactionSlice';
 
-// Firebase API endpoint
 const FIREBASE_URL = 'https://project-3-e7e0d-default-rtdb.firebaseio.com';
 
-// Initial state
 const initialState = {
-  borrowings: [], // Money you borrowed from others
-  lendings: [],   // Money you lent to others
+  borrowings: [],
+  lendings: [],   
   loading: false,
   error: null,
-  borrowTransactions: {}, // Track transactions created from borrowing activities
-  lendingTransactions: {}, // Track transactions created from lending activities
-  upcomingRepayments: [], // Upcoming repayments due
+  borrowTransactions: {}, 
+  lendingTransactions: {}, 
+  upcomingRepayments: [], 
   totalBorrowed: 0,
   totalLent: 0,
   totalPendingBorrowed: 0,
   totalPendingLent: 0
 };
 
-// Async thunks
 export const fetchBorrowings = createAsyncThunk(
   'borrow/fetchBorrowings',
   async (_, { rejectWithValue }) => {
@@ -83,8 +80,6 @@ export const addLending = createAsyncThunk(
   'borrow/addLending',
   async (lending, { rejectWithValue, dispatch }) => {
     try {
-      // When adding a new lending, create an expense transaction immediately
-      // because you're giving money to someone else
       const lendingTransaction = {
         category: 'Lending',
         description: `Lent to ${lending.personName}`,
@@ -93,14 +88,11 @@ export const addLending = createAsyncThunk(
         type: 'expense'
       };
       
-      // Add lending to database
       const response = await axios.post(`${FIREBASE_URL}/lendings.json`, lending);
       const lendingWithId = { id: response.data.name, ...lending };
       
-      // Create the lending expense transaction
       const transactionResult = await dispatch(addTransaction(lendingTransaction)).unwrap();
       
-      // Store the transaction ID for this lending
       dispatch(trackLendingTransaction({ 
         lendingId: lendingWithId.id, 
         transactionId: transactionResult.id 
@@ -117,16 +109,13 @@ export const updateBorrowing = createAsyncThunk(
   'borrow/updateBorrowing',
   async ({ id, borrowing }, { rejectWithValue, dispatch, getState }) => {
     try {
-      // Get the current borrowing state to compare changes
       const { borrowings, borrowTransactions } = getState().borrow;
       const currentBorrowing = borrowings.find(b => b.id === id);
       
       if (currentBorrowing) {
-        // Case 1: Borrowing was NOT paid and is NOW being marked as paid
         if (!currentBorrowing.isPaidBack && borrowing.isPaidBack) {
           await axios.put(`${FIREBASE_URL}/borrowings/${id}.json`, borrowing);
           
-          // Create an expense transaction for paying back the borrowed amount
           const paybackTransaction = {
             category: 'Debt Repayment',
             description: `Paid back to ${borrowing.lenderName}`,
@@ -136,10 +125,8 @@ export const updateBorrowing = createAsyncThunk(
             relatedBorrowingId: id
           };
           
-          // Add the transaction
           const transactionResult = await dispatch(addTransaction(paybackTransaction)).unwrap();
           
-          // Store transaction ID for potential reversal
           dispatch(trackBorrowTransaction({ 
             borrowingId: id, 
             transactionId: transactionResult.id 
@@ -148,9 +135,7 @@ export const updateBorrowing = createAsyncThunk(
           return { id, ...borrowing };
         }
         
-        // Case 2: Borrowing WAS paid and is NOW being marked as unpaid
         if (currentBorrowing.isPaidBack && !borrowing.isPaidBack) {
-          // Find and delete the associated transaction
           const transactionId = borrowTransactions[id];
           
           if (transactionId) {
@@ -158,7 +143,6 @@ export const updateBorrowing = createAsyncThunk(
             dispatch(removeBorrowTransaction(id));
           }
           
-          // Update the borrowing to unpaid status
           await axios.put(`${FIREBASE_URL}/borrowings/${id}.json`, {
             ...borrowing,
             paidBackDate: null
@@ -168,7 +152,6 @@ export const updateBorrowing = createAsyncThunk(
         }
       }
       
-      // Default case: Just update without status change
       await axios.put(`${FIREBASE_URL}/borrowings/${id}.json`, borrowing);
       return { id, ...borrowing };
     } catch (error) {
@@ -181,16 +164,13 @@ export const updateLending = createAsyncThunk(
   'borrow/updateLending',
   async ({ id, lending }, { rejectWithValue, dispatch, getState }) => {
     try {
-      // Get current lending state to compare changes
       const { lendings, lendingTransactions } = getState().borrow;
       const currentLending = lendings.find(l => l.id === id);
       
       if (currentLending) {
-        // Case 1: Lending was NOT repaid and is NOW being marked as repaid
         if (!currentLending.isPaidBack && lending.isPaidBack) {
           await axios.put(`${FIREBASE_URL}/lendings/${id}.json`, lending);
           
-          // Create an income transaction for receiving the lent money back
           const repaymentTransaction = {
             category: 'Debt Collection',
             description: `Received from ${lending.personName}`,
@@ -200,10 +180,8 @@ export const updateLending = createAsyncThunk(
             relatedLendingId: id
           };
           
-          // Add the income transaction
           const transactionResult = await dispatch(addTransaction(repaymentTransaction)).unwrap();
           
-          // Store transaction ID for potential reversal
           dispatch(trackLendingRepaymentTransaction({ 
             lendingId: id, 
             repaymentTransactionId: transactionResult.id 
@@ -212,9 +190,7 @@ export const updateLending = createAsyncThunk(
           return { id, ...lending };
         }
         
-        // Case 2: Lending WAS repaid and is NOW being marked as unpaid
         if (currentLending.isPaidBack && !lending.isPaidBack) {
-          // Find and delete the associated repayment transaction
           const repaymentTransactionId = lendingTransactions[id]?.repaymentTransactionId;
           
           if (repaymentTransactionId) {
@@ -222,7 +198,6 @@ export const updateLending = createAsyncThunk(
             dispatch(removeLendingRepaymentTransaction(id));
           }
           
-          // Update the lending to unpaid status
           await axios.put(`${FIREBASE_URL}/lendings/${id}.json`, {
             ...lending,
             paidBackDate: null
@@ -232,7 +207,6 @@ export const updateLending = createAsyncThunk(
         }
       }
       
-      // Default case: Just update without status change
       await axios.put(`${FIREBASE_URL}/lendings/${id}.json`, lending);
       return { id, ...lending };
     } catch (error) {
@@ -248,12 +222,10 @@ export const deleteBorrowing = createAsyncThunk(
       const { borrowTransactions } = getState().borrow;
       const transactionId = borrowTransactions[id];
       
-      // Delete associated transaction if exists
       if (transactionId) {
         await dispatch(deleteTransaction(transactionId)).unwrap();
       }
       
-      // Delete the borrowing
       await axios.delete(`${FIREBASE_URL}/borrowings/${id}.json`);
       return id;
     } catch (error) {
@@ -269,17 +241,14 @@ export const deleteLending = createAsyncThunk(
       const { lendingTransactions } = getState().borrow;
       const lendingInfo = lendingTransactions[id];
       
-      // Delete original lending transaction
       if (lendingInfo?.transactionId) {
         await dispatch(deleteTransaction(lendingInfo.transactionId)).unwrap();
       }
       
-      // Delete repayment transaction if exists
       if (lendingInfo?.repaymentTransactionId) {
         await dispatch(deleteTransaction(lendingInfo.repaymentTransactionId)).unwrap();
       }
       
-      // Delete the lending
       await axios.delete(`${FIREBASE_URL}/lendings/${id}.json`);
       return id;
     } catch (error) {
@@ -347,7 +316,6 @@ export const calculateBorrowStats = createAsyncThunk(
     const monthStr = String(month).padStart(2, '0');
     const datePrefix = `${year}-${monthStr}`;
     
-    // Calculate borrowing stats
     let totalBorrowed = 0;
     let totalPendingBorrowed = 0;
     
@@ -361,12 +329,11 @@ export const calculateBorrowStats = createAsyncThunk(
       }
     });
     
-    // Calculate lending stats
     let totalLent = 0;
     let totalPendingLent = 0;
     
     lendings.forEach(lending => {
-      const lendDate = lending.lendDate.substring(0, 7); // YYYY-MM
+      const lendDate = lending.lendDate.substring(0, 7); 
       if (lendDate === datePrefix) {
         totalLent += Number(lending.amount);
         if (!lending.isPaidBack) {
@@ -375,7 +342,6 @@ export const calculateBorrowStats = createAsyncThunk(
       }
     });
     
-    // Find upcoming repayments (due in next 7 days)
     const today = new Date();
     const nextWeek = new Date();
     nextWeek.setDate(today.getDate() + 7);
@@ -404,24 +370,20 @@ export const calculateBorrowStats = createAsyncThunk(
   }
 );
 
-// Borrow slice
 const borrowSlice = createSlice({
   name: 'borrow',
   initialState,
   reducers: {
-    // Track which transaction was created for which borrowing
     trackBorrowTransaction: (state, action) => {
       const { borrowingId, transactionId } = action.payload;
       state.borrowTransactions[borrowingId] = transactionId;
     },
     
-    // Remove transaction tracking when a borrowing is unpaid or deleted
     removeBorrowTransaction: (state, action) => {
       const borrowingId = action.payload;
       delete state.borrowTransactions[borrowingId];
     },
     
-    // Track lending transactions (both original and repayment)
     trackLendingTransaction: (state, action) => {
       const { lendingId, transactionId } = action.payload;
       if (!state.lendingTransactions[lendingId]) {
@@ -452,7 +414,6 @@ const borrowSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // Fetch borrowings cases
       .addCase(fetchBorrowings.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -466,7 +427,6 @@ const borrowSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Fetch lendings cases
       .addCase(fetchLendings.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -480,7 +440,6 @@ const borrowSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Add borrowing cases
       .addCase(addBorrowing.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -494,7 +453,6 @@ const borrowSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Add lending cases
       .addCase(addLending.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -508,7 +466,6 @@ const borrowSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Update borrowing cases
       .addCase(updateBorrowing.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -525,7 +482,6 @@ const borrowSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Update lending cases
       .addCase(updateLending.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -542,7 +498,6 @@ const borrowSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Delete borrowing cases
       .addCase(deleteBorrowing.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -557,7 +512,6 @@ const borrowSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Delete lending cases
       .addCase(deleteLending.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -572,7 +526,6 @@ const borrowSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Calculate borrow stats
       .addCase(calculateBorrowStats.fulfilled, (state, action) => {
         state.totalBorrowed = action.payload.totalBorrowed;
         state.totalLent = action.payload.totalLent;
