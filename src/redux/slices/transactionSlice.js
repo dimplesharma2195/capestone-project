@@ -1,10 +1,8 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 
-// Firebase API endpoint
 const FIREBASE_URL = 'https://project-3-e7e0d-default-rtdb.firebaseio.com';
 
-// Initial state
 const initialState = {
   transactions: [],
   transaction: null,
@@ -16,7 +14,6 @@ const initialState = {
   transactionCount: 0
 };
 
-// Async thunks
 export const fetchTransactions = createAsyncThunk(
   'transactions/fetchTransactions',
   async (_, { rejectWithValue }) => {
@@ -33,7 +30,6 @@ export const fetchTransactions = createAsyncThunk(
         });
       }
       
-      // Sort by date (newest first)
       return transactions.sort((a, b) => new Date(b.date) - new Date(a.date));
     } catch (error) {
       return rejectWithValue(error.message);
@@ -77,7 +73,6 @@ export const deleteTransaction = createAsyncThunk(
   }
 );
 
-// Calculate expense by category
 export const calculateCategoryExpenses = createAsyncThunk(
   'transactions/calculateCategoryExpenses',
   async ({ month, year }, { getState }) => {
@@ -106,7 +101,6 @@ export const calculateCategoryExpenses = createAsyncThunk(
   }
 );
 
-// Helper function to group transactions by date
 const groupTransactionsByDate = (transactions) => {
   const groups = {};
   
@@ -140,29 +134,25 @@ const groupTransactionsByDate = (transactions) => {
     groups[dateLabel].push(transaction);
   });
   
-  // Convert to array format
   return Object.keys(groups).map(date => ({
     date,
     items: groups[date]
   }));
 };
 
-// Calculate monthly trends
 export const calculateMonthlyTrends = createAsyncThunk(
   'transactions/calculateMonthlyTrends',
   async (year, { getState }) => {
     const { transactions } = getState().transactions;
     
-    // Initialize array for all 12 months
     const monthlyData = Array(12).fill(0);
     
     transactions.forEach(transaction => {
       if (transaction.date) {
         const transDate = new Date(transaction.date);
         const transYear = transDate.getFullYear();
-        const transMonth = transDate.getMonth(); // 0-11
+        const transMonth = transDate.getMonth(); 
         
-        // Only count transactions from selected year
         if (transYear === year) {
           monthlyData[transMonth] += Number(transaction.amount) || 0;
         }
@@ -173,7 +163,6 @@ export const calculateMonthlyTrends = createAsyncThunk(
   }
 );
 
-// Transaction slice
 const transactionSlice = createSlice({
   name: 'transactions',
   initialState,
@@ -188,12 +177,10 @@ const transactionSlice = createSlice({
       const { searchTerm, categoryFilter, monthFilter } = action.payload;
       
       const filtered = state.transactions.filter(transaction => {
-        // Check for category match
         const matchesCategory = categoryFilter === 'all' || 
           (transaction.category && 
            transaction.category.toLowerCase() === categoryFilter.toLowerCase());
         
-        // Check for month match
         let matchesMonth = true;
         if (monthFilter !== 'all' && transaction.date) {
           const date = new Date(transaction.date);
@@ -201,7 +188,6 @@ const transactionSlice = createSlice({
           matchesMonth = transactionMonthYear === monthFilter;
         }
         
-        // Check for search term match
         const matchesSearch = searchTerm === '' || 
           (transaction.description && 
            transaction.description.toLowerCase().includes(searchTerm.toLowerCase())) ||
@@ -234,7 +220,6 @@ const transactionSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // Fetch transactions cases
       .addCase(fetchTransactions.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -249,7 +234,6 @@ const transactionSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Add transaction cases
       .addCase(addTransaction.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -264,7 +248,6 @@ const transactionSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Update transaction cases
       .addCase(updateTransaction.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -282,7 +265,6 @@ const transactionSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Delete transaction cases
       .addCase(deleteTransaction.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -297,14 +279,12 @@ const transactionSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Calculate category expenses
       .addCase(calculateCategoryExpenses.fulfilled, (state, action) => {
         state.categoryExpenses = action.payload.categories;
         state.totalMonthlyExpense = action.payload.total;
         state.transactionCount = action.payload.count;
       })
       
-      // Calculate monthly trends
       .addCase(calculateMonthlyTrends.fulfilled, (state, action) => {
         state.monthlyTrends = action.payload;
       });
