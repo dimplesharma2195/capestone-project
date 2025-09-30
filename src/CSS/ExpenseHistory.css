@@ -1,0 +1,193 @@
+.expense-history-page {
+  width: 100%;
+  height: 100%;
+  padding-bottom: 20px;
+  color: #333;
+  background-color: white;
+}
+
+.expense-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.search-container {
+  display: flex;
+  width: 60%;
+  gap: 10px;
+}
+
+.filter-select {
+  background-color: #f0f2f5;
+  color: #333;
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  border-radius: 4px;
+  outline: none;
+  min-width: 130px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  background-color: #f0f2f5;
+  color: #333;
+  outline: none;
+  border-radius: 4px;
+}
+
+.search-input::placeholder {
+  color: #888;
+}
+
+.pagination-info {
+  display: flex;
+  align-items: center;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.pagination-controls {
+  display: flex;
+  margin-left: 10px;
+}
+
+.page-button {
+  background: none;
+  border: 1px solid #ddd;
+  color: #333;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin: 0 2px;
+  border-radius: 4px;
+}
+
+.page-button:hover {
+  background-color: #f0f2f5;
+}
+
+.page-button:disabled {
+  color: #ccc;
+  cursor: not-allowed;
+  border-color: #eee;
+}
+
+.expenses-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.expense-group {
+  background-color: white;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.expense-date-header {
+  padding: 12px 15px;
+  background-color: #f0f2f5;
+  color: #333;
+}
+
+.expense-date-header h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.expense-item {
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.expense-item:last-child {
+  border-bottom: none;
+}
+
+.expense-category h4 {
+  margin: 0 0 5px 0;
+  font-weight: 500;
+  color: #333;
+}
+
+.expense-category p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.expense-amount-container {
+  display: flex;
+  align-items: center;
+}
+
+.expense-amount {
+  font-weight: 500;
+  margin-right: 15px;
+  color: #e53e3e;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px; 
+}
+
+.edit-button, .delete-button {
+  padding: 10px 35px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-align: center;
+  height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 400;
+  vertical-align: center;
+}
+
+.edit-button {
+  background-color: #e6f0fd; 
+  color: #2b6cb0; 
+  border: none;
+  width: 20px;
+  height: 35px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.delete-button {
+  background-color: #f30a31;
+  width: 20px;
+  height: 35px;
+  color: white; 
+  border: none;
+}
+
+.no-transactions {
+  text-align: center;
+  padding: 30px;
+  color: #666;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.loading {
+  text-align: center;
+  padding: 30px;
+  color: #3b8af2;
+}

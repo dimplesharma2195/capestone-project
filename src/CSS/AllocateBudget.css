@@ -1,0 +1,416 @@
+.allocate-budget-page {
+  width: 100%;
+  padding: 20px;
+  background-color: white;
+  color: #333;
+}
+
+.allocate-budget-page h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.month-selector {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.selector-container {
+  display: flex;
+  gap: 10px;
+  background-color: #f5f6fa;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+.month-select, .year-select {
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: white;
+  color: #333;
+  font-size: 1rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.month-select:focus, .year-select:focus {
+  border-color: #3b8af2;
+  box-shadow: 0 0 0 2px rgba(59, 138, 242, 0.2);
+}
+
+.budget-dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.income-section, .budget-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-header {
+  margin-bottom: 15px;
+}
+
+.section-header h3 {
+  font-size: 1.2rem;
+  color: #333;
+  margin: 0;
+}
+
+/* Income section */
+.income-form {
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.form-row input {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  flex: 1;
+  outline: none;
+}
+
+.form-row input:focus {
+  border-color: #3b8af2;
+  box-shadow: 0 0 0 2px rgba(59, 138, 242, 0.2);
+}
+
+.form-row button {
+  padding: 10px 15px;
+  background-color: #3b8af2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.form-row button:hover {
+  background-color: #2a70d8;
+}
+
+.form-row button:disabled {
+  background-color: #a0aec0;
+  cursor: not-allowed;
+}
+
+.income-list {
+  background-color: #f5f6fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.income-list h4 {
+  font-size: 1rem;
+  color: #333;
+  margin: 0 0 15px 0;
+}
+
+.income-list ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Updated income item with edit/delete buttons */
+.income-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.income-item:last-child {
+  border-bottom: none;
+}
+
+.income-description {
+  font-weight: 500;
+}
+
+.income-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.income-amount {
+  color: #38a169;
+  font-weight: 600;
+}
+
+.income-buttons {
+  display: flex;
+  gap: 5px;
+}
+
+.income-edit-container {
+  display: flex;
+  align-items: center;
+}
+
+.income-edit-input {
+  width: 100px;
+  padding: 5px;
+  border: 1px solid #3b8af2;
+  border-radius: 4px;
+}
+
+.income-total {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 2px solid #ddd;
+  font-weight: bold;
+  color: #333;
+}
+
+.total-value {
+  color: #3b8af2;
+}
+
+/* Budget section */
+.budget-summary {
+  background-color: #f5f6fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.budget-stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.budget-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.stat-amount {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.negative {
+  color: #e53e3e;
+}
+
+.overall-progress {
+  margin-top: 10px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.progress-bar {
+  height: 8px;
+  background-color: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #3b8af2;
+  border-radius: 4px;
+}
+
+.progress-fill.warning {
+  background-color: #f6ad55;
+}
+
+.progress-fill.danger {
+  background-color: #e53e3e;
+}
+
+.budget-error-message {
+  background-color: #fed7d7;
+  color: #c53030;
+  padding: 10px 15px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+.info-message {
+  color: #666;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.budget-list {
+  margin-top: 20px;
+}
+
+.budget-list h4 {
+  font-size: 1rem;
+  color: #333;
+  margin: 0 0 15px 0;
+}
+
+/* Updated budget items styling to match the image */
+.budget-items-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.budget-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 15px;
+  background-color: white;
+}
+
+.budget-category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.budget-category-header h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.budget-amount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.budget-amount span {
+  font-weight: 500;
+  color: #3b8af2;
+}
+
+.budget-edit-form {
+  margin: 10px 0;
+}
+
+.budget-edit-form input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #3b8af2;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.budget-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.budget-spent-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.spent-label {
+  color: #e53e3e;
+}
+
+.remaining-label {
+  color: #38a169;
+}
+
+.budget-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.budget-progress .progress-bar {
+  flex: 1;
+}
+
+.progress-percentage {
+  font-size: 0.85rem;
+  color: #666;
+  width: 40px;
+  text-align: right;
+}
+
+/* Common button styles for both budget and income */
+.edit-button, .remove-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.edit-button {
+  color: #3b8af2;
+}
+
+.edit-button:hover {
+  background-color: rgba(59, 138, 242, 0.1);
+}
+
+.remove-button {
+  color: #e53e3e;
+}
+
+.remove-button:hover {
+  background-color: rgba(229, 62, 62, 0.1);
+}
+
+.no-data {
+  color: #666;
+  font-style: italic;
+  padding: 10px 0;
+}
+
+@media (max-width: 768px) {
+  .budget-dashboard {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-row {
+    flex-direction: column;
+  }
+  
+  .budget-stat-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}

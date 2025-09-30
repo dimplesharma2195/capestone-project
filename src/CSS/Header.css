@@ -1,0 +1,241 @@
+.app-header {
+  background-color: #1a2b45;
+  color: white;
+  padding: 0 20px;
+  height: 75px; 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #2c3e50;
+  width: 100%;
+}
+
+.header-title h1 {
+  margin: 0;
+  font-size: 1.2rem; 
+  color: white;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+}
+
+.notification-container {
+  position: relative;
+  margin-right: 15px;
+}
+
+.notification-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.notification-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.notification-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background-color: #e74c3c;
+  color: white;
+  font-size: 0.7rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-dropdown {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  width: 320px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  color: #333;
+  overflow: hidden;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.notification-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.mark-all-read {
+  background: none;
+  border: none;
+  color: #3b8af2;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.notification-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.notification-list li {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+}
+
+.notification-list li.unread {
+  background-color: #f0f7ff;
+}
+
+.no-notifications {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+.notification-icon {
+  width: 36px;
+  height: 36px;
+  background-color: #e9f2fe;
+  color: #3b8af2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.notification-content {
+  flex: 1;
+}
+
+.notification-text {
+  margin: 0 0 5px;
+  font-size: 0.9rem;
+}
+
+.notification-time {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.view-all {
+  padding: 12px;
+  text-align: center;
+  border-top: 1px solid #eee;
+}
+
+.view-all button {
+  background: none;
+  border: none;
+  color: #3b8af2;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.profile-container {
+  position: relative;
+}
+
+.profile-button {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  color: white;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 20px;
+}
+
+.profile-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.user-name {
+  margin-right: 10px;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.0rem;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  background-color: #3b8af2;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.0rem;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  width: 200px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.profile-dropdown ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.profile-dropdown li {
+  padding: 12px 15px;
+  cursor: pointer;
+  color: #333;
+  display: flex;
+  align-items: center;
+}
+
+.profile-dropdown li:hover {
+  background-color: #f5f6fa;
+}
+
+.profile-dropdown li i {
+  margin-right: 10px;
+  color: #3b8af2;
+  width: 20px;
+  text-align: center;
+}

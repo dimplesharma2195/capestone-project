@@ -1,0 +1,217 @@
+.login-container,
+.register-container,
+.reset-container {
+  background: url('https://media.licdn.com/dms/image/v2/C4D12AQGhZ2XFMy9VEA/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1520191921574?e=2147483647&v=beta&t=aWxRUtt3DJBsjKweVHpK8Zb-J0M3mRzdI21FX_reLcg') no-repeat center/cover;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card,
+.register-card,
+.reset-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  width: 360px;
+  text-align: center;
+}
+
+.login-card h2,
+.register-card h2,
+.reset-card h2 {
+  margin-bottom: 1rem;
+  color: #000;
+  font-size: 1.8rem;
+}
+
+.login-card label,
+.register-card label,
+.reset-card label {
+  display: block;
+  margin-top: 0.8rem;
+  text-align: left;
+  color: #000;
+  font-weight: 500;
+}
+.login-card input,
+.register-card input,
+.reset-card input {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.3rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.login-card button,
+.register-card button,
+.reset-card button {
+  margin-top: 1.2rem;
+  width: 100%;
+  padding: 0.8rem;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.login-card .forgot-link {
+  display: block;
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  color: #007bff;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.login-card .auth-switch,
+.register-card .auth-switch,
+.reset-card .auth-switch {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.login-card .auth-switch a,
+.register-card .auth-switch a,
+.reset-card .auth-switch a {
+  color: #007bff;
+  text-decoration: underline;
+}
+
+.error-message {
+  background-color: rgba(255, 0, 0, 0.1);
+  color: #e53e3e;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+.reset-success {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.reset-success .success-icon {
+  color: #38a169;
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f5f6fa;
+}
+
+.auth-form-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logo h1 {
+  color: #3b8af2;
+  margin: 0;
+}
+
+.auth-form-container h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #1a2b45;
+}
+
+.auth-description {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.auth-form .form-group {
+  margin-bottom: 20px;
+}
+
+.auth-form .form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #333;
+}
+
+.auth-form .form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.auth-form .form-group input:focus {
+  outline: none;
+  border-color: #3b8af2;
+  box-shadow: 0 0 0 2px rgba(59, 138, 242, 0.2);
+}
+
+.input-error {
+  color: #e53e3e;
+  font-size: 0.8rem;
+  margin-top: 5px;
+}
+
+.forgot-password {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.forgot-password a {
+  color: #3b8af2;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.forgot-password a:hover {
+  text-decoration: underline;
+}
+
+.auth-button {
+  width: 100%;
+  padding: 12px;
+  background-color: #3b8af2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.auth-button:hover {
+  background-color: #2a70d8;
+}
+
+.auth-button:disabled {
+  background-color: #a0aec0;
+  cursor: not-allowed;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 20px;
+  color: #666;
+}
