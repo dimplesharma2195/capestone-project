@@ -1,10 +1,8 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 
-// Firebase API endpoint
 const FIREBASE_URL = 'https://project-3-e7e0d-default-rtdb.firebaseio.com';
 
-// Initial state
 const initialState = {
   budgets: [],
   loading: false,
@@ -15,7 +13,6 @@ const initialState = {
   selectedYear: new Date().getFullYear()
 };
 
-// Async thunks
 export const fetchBudgets = createAsyncThunk(
   'budgets/fetchBudgets',
   async (_, { rejectWithValue }) => {
@@ -75,7 +72,6 @@ export const deleteBudget = createAsyncThunk(
   }
 );
 
-// Calculate budget summary
 const calculateBudgetSummary = (budgets, month, year) => {
   const monthYear = `${year}-${month.toString().padStart(2, '0')}`;
   
@@ -91,15 +87,12 @@ const calculateBudgetSummary = (budgets, month, year) => {
     );
 };
 
-// Budget slice
 const budgetSlice = createSlice({
   name: 'budgets',
   initialState,
   reducers: {
-    // Set selected month for filtering
     setSelectedMonth: (state, action) => {
       state.selectedMonth = action.payload;
-      // Update totals when month changes
       const summary = calculateBudgetSummary(
         state.budgets, 
         state.selectedMonth,
@@ -109,10 +102,8 @@ const budgetSlice = createSlice({
       state.totalSpent = summary.totalSpent;
     },
     
-    // Set selected year for filtering
     setSelectedYear: (state, action) => {
       state.selectedYear = action.payload;
-      // Update totals when year changes
       const summary = calculateBudgetSummary(
         state.budgets, 
         state.selectedMonth,
@@ -124,7 +115,6 @@ const budgetSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // Fetch budgets cases
       .addCase(fetchBudgets.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -132,7 +122,6 @@ const budgetSlice = createSlice({
       .addCase(fetchBudgets.fulfilled, (state, action) => {
         state.loading = false;
         state.budgets = action.payload;
-        // Calculate totals for currently selected month/year
         const summary = calculateBudgetSummary(
           action.payload, 
           state.selectedMonth,
@@ -146,7 +135,6 @@ const budgetSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Add budget cases
       .addCase(addBudget.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -155,7 +143,6 @@ const budgetSlice = createSlice({
         state.loading = false;
         state.budgets.push(action.payload);
         
-        // Update totals if the new budget is for the selected month/year
         if (action.payload.monthYear === `${state.selectedYear}-${state.selectedMonth.toString().padStart(2, '0')}`) {
           state.totalAllocated += Number(action.payload.allocated) || 0;
           state.totalSpent += Number(action.payload.spent) || 0;
@@ -166,7 +153,6 @@ const budgetSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Update budget cases
       .addCase(updateBudget.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -179,26 +165,21 @@ const budgetSlice = createSlice({
           const oldBudget = state.budgets[index];
           const newBudget = action.payload;
           
-          // If the updated budget is for the currently selected month/year
           if (newBudget.monthYear === `${state.selectedYear}-${state.selectedMonth.toString().padStart(2, '0')}`) {
-            // If the old budget was also for this month/year, adjust the difference
             if (oldBudget.monthYear === newBudget.monthYear) {
               state.totalAllocated = state.totalAllocated - (Number(oldBudget.allocated) || 0) + (Number(newBudget.allocated) || 0);
               state.totalSpent = state.totalSpent - (Number(oldBudget.spent) || 0) + (Number(newBudget.spent) || 0);
             } 
-            // If the old budget was for a different month/year, just add the new values
             else {
               state.totalAllocated += Number(newBudget.allocated) || 0;
               state.totalSpent += Number(newBudget.spent) || 0;
             }
           } 
-          // If the old budget was for the current month/year but the new one isn't, subtract old values
           else if (oldBudget.monthYear === `${state.selectedYear}-${state.selectedMonth.toString().padStart(2, '0')}`) {
             state.totalAllocated -= Number(oldBudget.allocated) || 0;
             state.totalSpent -= Number(oldBudget.spent) || 0;
           }
           
-          // Update budget in array
           state.budgets[index] = newBudget;
         }
       })
@@ -207,7 +188,6 @@ const budgetSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Delete budget cases
       .addCase(deleteBudget.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -216,7 +196,6 @@ const budgetSlice = createSlice({
         state.loading = false;
         const budget = state.budgets.find(b => b.id === action.payload);
         
-        // If the deleted budget was for the current month/year, update totals
         if (budget && budget.monthYear === `${state.selectedYear}-${state.selectedMonth.toString().padStart(2, '0')}`) {
           state.totalAllocated -= Number(budget.allocated) || 0;
           state.totalSpent -= Number(budget.spent) || 0;
