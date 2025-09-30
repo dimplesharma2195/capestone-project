@@ -252,7 +252,6 @@ const billSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Add bill cases
       .addCase(addBill.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -266,7 +265,6 @@ const billSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Update bill cases
       .addCase(updateBill.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -283,7 +281,6 @@ const billSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Delete bill cases
       .addCase(deleteBill.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -291,7 +288,6 @@ const billSlice = createSlice({
       .addCase(deleteBill.fulfilled, (state, action) => {
         state.loading = false;
         state.bills = state.bills.filter(b => b.id !== action.payload);
-        // Remove from billTransactions as well
         delete state.billTransactions[action.payload];
       })
       .addCase(deleteBill.rejected, (state, action) => {
@@ -299,7 +295,6 @@ const billSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Calculate bill stats
       .addCase(calculateBillStats.fulfilled, (state, action) => {
         state.totalBillAmount = action.payload.totalAmount;
         state.totalPaidAmount = action.payload.paidAmount;
