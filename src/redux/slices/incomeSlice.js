@@ -1,10 +1,8 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 
-// Firebase API endpoint
 const FIREBASE_URL = 'https://project-3-e7e0d-default-rtdb.firebaseio.com';
 
-// Initial state
 const initialState = {
   incomes: [],
   loading: false,
@@ -12,7 +10,6 @@ const initialState = {
   totalIncome: 0
 };
 
-// Async thunks for income management
 export const fetchIncomes = createAsyncThunk(
   'incomes/fetchIncomes',
   async (_, { rejectWithValue }) => {
@@ -72,12 +69,10 @@ export const deleteIncome = createAsyncThunk(
   }
 );
 
-// Income slice
 const incomeSlice = createSlice({
   name: 'incomes',
   initialState,
   reducers: {
-    // Get total income for a specific month
     calculateMonthlyIncome: (state, action) => {
       const { month, year } = action.payload;
       const monthYear = `${year}-${month.toString().padStart(2, '0')}`;
@@ -91,7 +86,6 @@ const incomeSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // Fetch incomes cases
       .addCase(fetchIncomes.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -105,7 +99,6 @@ const incomeSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Add income cases
       .addCase(addIncome.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -119,7 +112,6 @@ const incomeSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Update income cases
       .addCase(updateIncome.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -136,7 +128,6 @@ const incomeSlice = createSlice({
         state.error = action.payload;
       })
       
-      // Delete income cases
       .addCase(deleteIncome.pending, (state) => {
         state.loading = true;
         state.error = null;
